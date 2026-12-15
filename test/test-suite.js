@@ -3,7 +3,24 @@ import assert from "node:assert/strict";
 import { spawn } from "child_process";
 import { once } from "node:events";
 import { createClient } from "redis";
+import { LocalMemory } from "../dist/lib/local-memory.js";
 // import fetch from "node-fetch";
+
+describe("Local keyword relevance", () => {
+  const memory = new LocalMemory(true);
+
+  for (const query of ["c++", "[abc", "(abc", "*abc", "foo\\bar"]) {
+    it(`treats ${JSON.stringify(query)} as literal search text`, () => {
+      const score = memory.calculateRelevanceScore({ content: query }, query);
+      assert.ok(score > 0);
+    });
+  }
+
+  it("does not treat dots as wildcards in partial matches", () => {
+    assert.equal(memory.calculateRelevanceScore({ content: "axb" }, "a.bc"), 0);
+    assert.ok(memory.calculateRelevanceScore({ content: "a.b" }, "a.bc") > 0);
+  });
+});
 
 // Test configuration: force LOCAL mode — tests must not hit the Mem0 cloud
 // API (a fake key put the server in cloud mode and every call timed out).

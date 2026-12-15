@@ -286,8 +286,10 @@ export class LocalMemory extends EventEmitter implements StorageBackend {
       }
 
       // Partial matches
-      const partialMatches =
-        fullText.match(new RegExp(word.slice(0, -1), "g")) || [];
+      const partialWord = word
+        .slice(0, -1)
+        .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const partialMatches = fullText.match(new RegExp(partialWord, "g")) || [];
       score += partialMatches.length * 1;
     }
 
