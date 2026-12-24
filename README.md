@@ -2,6 +2,8 @@
 
 <!-- mcp-name: io.github.n3wth/r3 -->
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-n3wth-r3-a2e07b95/badge.svg)](https://www.tensorblock.co/mcp/servers/github-n3wth-r3-a2e07b95)
+
 [![npm version](https://img.shields.io/npm/v/@n3wth/r3.svg)](https://www.npmjs.com/package/@n3wth/r3)
 [![npm downloads](https://img.shields.io/npm/dm/@n3wth/r3.svg)](https://www.npmjs.com/package/@n3wth/r3)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
